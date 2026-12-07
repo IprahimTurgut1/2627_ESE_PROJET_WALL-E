@@ -167,11 +167,13 @@ Nous avons placé les composants par fonction :
 - **Droite** : le DRV8833 et son condensateur de découplage C404 (470 µF), et l'USB-C en bord de carte.
 - **Bords haut et bas** : tous les connecteurs vers l'extérieur (capteurs, NeoPixel, servomoteur, codeurs), pour câbler le robot sans faire passer de fils au-dessus de la carte.
 
-### Routage et vue 3D
+### Routage et carte assemblée
 
-![Routage du PCB, toutes couches](documentation/images/pcb_routage.png)
+![Routage du PCB : couches de cuivre externes](documentation/images/pcb_routage.png)
 
-![Vue 3D du PCB](documentation/images/pcb_vue_3d.png)
+Les couches internes ne sont pas représentées : In1.Cu est un plan de masse plein et In2.Cu un plan +3.3V plein.
+
+![Carte assemblée par JLCPCB, à sa réception](documentation/images/pcb_carte_assemblee.jpg)
 
 ### Préparation de la commande
 
