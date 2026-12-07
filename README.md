@@ -38,9 +38,9 @@ Pour ramasser une canette, le robot avance vers elle jusqu'à ce qu'elle entre d
 
 Ce principe nous a paru plus simple et plus fiable qu'une pince. Le servomoteur n'a que deux positions (barrière ouverte ou fermée) et il n'a pas besoin de serrer la canette : c'est le U qui la guide pendant les déplacements. Le même capteur sert à la fois à détecter la canette, par sa mesure de proximité, et à lire sa couleur.
 
-![Modèle 3D du robot, vue de côté](documentation/images/robot_3d_vue_laterale.jpg)
+![Modèle 3D du robot, vue de côté](readme_et_images/documentation/images/robot_3d_vue_laterale.jpg)
 
-![Modèle 3D du robot, vue de dessus : logement en U et barrière](documentation/images/robot_3d_vue_dessus.jpg)
+![Modèle 3D du robot, vue de dessus : logement en U et barrière](readme_et_images/documentation/images/robot_3d_vue_dessus.jpg)
 
 ### Calendrier
 
@@ -56,7 +56,7 @@ Ce principe nous a paru plus simple et plus fiable qu'une pince. Le servomoteur 
 hardware/          schémas, PCB, BOM et fichiers de fabrication (KiCad)
 software/          firmware STM32 (CubeIDE, FreeRTOS)
 documentation/     datasheets, notes
-  images/          photos de la carte, du modèle 3D et de nos schémas
+readme_et_images/  copie du README et images (documentation/images/)
 ```
 
 ---
@@ -65,7 +65,7 @@ documentation/     datasheets, notes
 
 Nous avons construit la carte autour d'un STM32G431RBT6. L'énergie vient d'une batterie Li-ion 1S, gérée par un chargeur BQ25896 et suivie par une jauge BQ27220. Les capteurs (deux capteurs de distance et un capteur de couleur) sont sur des modules externes, reliés à la carte par des connecteurs.
 
-![Schéma bloc de la carte](documentation/images/schema_bloc.jpg)
+![Schéma bloc de la carte](readme_et_images/documentation/images/schema_bloc.jpg)
 
 ### Composants principaux
 
@@ -128,7 +128,7 @@ Nous avons construit la carte autour d'un STM32G431RBT6. L'énergie vient d'une 
 
 ### Alimentation
 
-![Arbre d'alimentation](documentation/images/arbre_alimentation.jpg)
+![Arbre d'alimentation](readme_et_images/documentation/images/arbre_alimentation.jpg)
 
 Quand l'USB est branché, le rail +5V_USB vient directement du VBUS, à travers une diode idéale (Q202, Q203). Sur batterie, c'est le boost OTG du BQ25896 qui le fournit. La broche CHG_OTG est tirée à VSYS par R206, et Q201 la force à 0 dès que le VBUS est présent, pour que le boost ne démarre jamais quand l'USB est branché. Le 3,3 V du microcontrôleur et des capteurs est produit par le LDO AP2112K à partir de VSYS.
 
@@ -169,11 +169,11 @@ Nous avons placé les composants par fonction :
 
 ### Routage et carte assemblée
 
-![Routage du PCB : couches de cuivre externes](documentation/images/pcb_routage.png)
+![Routage du PCB : couches de cuivre externes](readme_et_images/documentation/images/pcb_routage.png)
 
 Les couches internes ne sont pas représentées : In1.Cu est un plan de masse plein et In2.Cu un plan +3.3V plein.
 
-![Carte assemblée par JLCPCB, à sa réception](documentation/images/pcb_carte_assemblee.jpg)
+![Carte assemblée par JLCPCB, à sa réception](readme_et_images/documentation/images/pcb_carte_assemblee.jpg)
 
 ### Préparation de la commande
 
@@ -398,7 +398,7 @@ Le code est rangé en trois couches :
 | `bsp/` | Lien avec la HAL : broches, timers, bus I2C, tâches d'acquisition | HAL, FreeRTOS, drivers |
 | `app/` | Objet actif, machine à états, asservissement des moteurs | BSP, FreeRTOS |
 
-![Architecture en couches](documentation/images/architecture_couches.jpg)
+![Architecture en couches](readme_et_images/documentation/images/architecture_couches.jpg)
 
 ### Une tâche par périphérique lent
 
@@ -430,7 +430,7 @@ L'I2C2 est partagé par trois capteurs et deux tâches (`bsp_tof` et `bsp_color`
 
 Comme dans le TD4, nous avons donné les priorités les plus hautes aux tâches courtes qui bloquent souvent. `MOTION` passe devant toutes les autres, parce que l'asservissement des moteurs doit tourner à une période fixe.
 
-![Tâches et échanges d'événements](documentation/images/taches_evenements.jpg)
+![Tâches et échanges d'événements](readme_et_images/documentation/images/taches_evenements.jpg)
 
 ### Événements
 
@@ -452,7 +452,7 @@ Comme dans le TD4, nous avons donné les priorités les plus hautes aux tâches 
 
 La machine à états suit le principe de la barrière : le robot fait entrer la canette dans le U, lit sa couleur, puis la garde ou la laisse.
 
-![Machine à états du robot](documentation/images/machine_etats.jpg)
+![Machine à états du robot](readme_et_images/documentation/images/machine_etats.jpg)
 
 | État | Ce que fait le robot en entrant | Événement | État suivant |
 | --- | --- | --- | --- |
@@ -477,7 +477,7 @@ Trois situations interrompent la mission :
 
 Cette machine à états suit les niveaux du sujet : INIT, ATTENTE, RECHERCHE, EVITEMENT et ERREUR suffisent pour le niveau 0 ; APPROCHE, IDENTIFICATION et REJET s'ajoutent pour le niveau 1 ; CAPTURE, TRANSPORT, LIBERATION et RECUL pour le niveau 2.
 
-![Séquence de capture d'une canette rouge](documentation/images/sequence_capture.jpg)
+![Séquence de capture d'une canette rouge](readme_et_images/documentation/images/sequence_capture.jpg)
 
 ### Structure du code
 
@@ -561,13 +561,13 @@ Nous nous sommes fixé trois règles :
 
 ## 6. Prochaines étapes
 
-Maintenant que la carte est validée et que l'architecture est posée, voici ce qu'il nous reste à faire :
+La carte est validée, chaque périphérique fonctionne seul et l'architecture du code est posée. Jusqu'ici, chacun testait son composant dans un projet séparé ; la suite se fait ensemble, sur le robot complet :
 
-
-Nous nous répartissons ce travail ainsi :
-
-| Lot | Responsables | Contenu |
-| --- | --- | --- |
-| Socle et stratégie | Intégrateur | FreeRTOS, shell, `app`, `strategy`, Git |
-| Mouvement | Binôme 1 | `bsp` moteurs, codeurs, servomoteur, `motion` |
-| Perception et énergie | Binôme 2 | `bsp_tof`, `bsp_color`, `bsp_power` et leurs drivers |
+1. **Assembler la partie mécanique** : monter la carte, la batterie, les moteurs et leurs codeurs, les deux capteurs de distance, le capteur de couleur au fond du logement en U, le servomoteur et sa barrière, puis câbler chaque module sur son connecteur.
+2. **Réunir le code dans un seul projet** : rassembler les drivers testés séparément (`vl53l0x`, `apds9960`, `drv8833`, `bq25896`, `bq27220`, NeoPixel) dans le projet commun, avec FreeRTOS, les tâches de la BSP, l'objet actif et la machine à états. Nous codons cette intégration ensemble, pour que chacun connaisse l'ensemble du firmware.
+3. **Régler le robot sur la table** : correcteur de vitesse des moteurs, distance parcourue par impulsion de codeur, angles de la barrière ouverte et fermée, seuil de proximité au fond du U, seuils des couleurs rouge et bleu, seuil de détection du bord de table.
+4. **Valider le fonctionnement global**, niveau par niveau :
+   - niveau 0 : le robot se déplace sur la table sans tomber ;
+   - niveau 1 : il repère une canette, la fait entrer dans le U et lit sa couleur ;
+   - niveau 2 : il ramène les canettes rouges et bleues dans leur zone et laisse les autres en place.
+5. **Préparer le challenge du 15 janvier 2027.**
