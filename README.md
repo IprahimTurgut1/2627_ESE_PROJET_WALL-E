@@ -1,8 +1,6 @@
 # Firmware du robot Wall-E
 
-Ce dossier contient le projet unique du robot : tous les drivers que nous avions validés séparément pendant le bring-up, FreeRTOS, les tâches de la BSP, l'objet actif, la machine à états, l'asservissement des moteurs et le shell de réglage. L'architecture est celle décrite dans la partie 5 du README principal, reprise du TD4 (`td4_complete`).
-
-Le projet compile sans erreur ni avertissement (`-Wall`) avec arm-none-eabi-gcc 13.3 :
+Ce dossier contient le projet unique du robot : tous les drivers que nous avions validés séparément pendant le bring-up, FreeRTOS, les tâches de la BSP, l'objet actif, la machine à états, l'asservissement des moteurs et le shell de réglage. L'architecture est celle décrite dans la partie 5 du README principal.
 
 | Mémoire | Utilisée | Disponible |
 | --- | --- | --- |
@@ -109,8 +107,8 @@ Tous les paramètres sont dans `bsp/Inc/robot_config.h`, préfixés par `CFG_`. 
 | 8. Zones de dépôt | `CFG_ZONE_*` | Coordonnées en mm dans le repère de départ du robot (x devant, y à gauche) |
 | 9. Stratégie | `CFG_SEARCH_*`, `CFG_APPROACH_*`, `CFG_BACKUP_MM`, `CFG_ESCAPE_DEG` | Essais de mission complets avec `s` et `x` |
 
-Deux points restent à vérifier sur le robot monté :
-- **les ToF voient-ils la canette capturée ?** Si oui, pendant le TRANSPORT elle serait prise pour un obstacle. Il faut alors mettre `CFG_TRANSPORT_AVOID_CANS` à 0 ;
+Un point reste à vérifier sur le robot monté :
+
 - **la précision de l'odométrie** : le robot retrouve les zones uniquement par l'odométrie, depuis son point de départ. Un glissement des roues décale la position ; la commande `p` après un aller-retour permet de mesurer l'erreur.
 
 ## Robustesse de la machine à états
@@ -134,4 +132,4 @@ Après une régénération, le code placé entre les balises `USER CODE` est con
 - la tâche `defaultTask` créée par CubeMX n'est jamais lancée : `main` démarre l'ordonnanceur lui-même après avoir créé nos tâches ;
 - le timer de l'anneau NeoPixel (TIM15) est généré avec ARR = 65535 ; `np_init()` le règle à 212 au démarrage (800 kHz).
 
-Les étiquettes de PB12 et PB15 sont inversées dans le `.ioc` : PB12, nommée `CHG_PG`, est en réalité CHG_OTG, et PB15, nommée `CHG_PGB15`, est le vrai CHG_PG (actif bas). Le code lit bien PB15 ; il faudra corriger les noms dans CubeMX.
+Les étiquettes de PB12 et PB15 sont inversées dans le `.ioc` : PB12, nommée `CHG_PG`, est en réalité CHG_OTG, et PB15, nommée `CHG_PGB15`, est le vrai CHG_PG (actif bas). Le code lit bien PB15.
